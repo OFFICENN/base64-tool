@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base64エンコード/デコード 操作説明書</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","BIZ UDPGothic",Meiryo,sans-serif;line-height:1.8;color:#1a1a2e;background:#f8f9fc;padding:2rem 1rem}.container{max-width:860px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.06);padding:3rem}h1{font-size:1.8rem;color:#d97706;border-bottom:3px solid #d97706;padding-bottom:.5rem;margin-bottom:1.5rem}h2{font-size:1.35rem;color:#92400e;margin-top:2.5rem;margin-bottom:.75rem;padding-left:.75rem;border-left:4px solid #f59e0b}h3{font-size:1.1rem;color:#b45309;margin-top:1.5rem;margin-bottom:.5rem}h4{font-size:1rem;color:#d97706;margin-top:1.25rem;margin-bottom:.4rem}p{margin-bottom:.75rem}hr{border:none;border-top:1px solid #e5e7eb;margin:2rem 0}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem}th,td{border:1px solid #e5e7eb;padding:.6rem .8rem;text-align:left}th{background:#fffbeb;color:#92400e;font-weight:600}tr:nth-child(even) td{background:#fffdf7}pre{background:#1e1e2e;color:#cdd6f4;border-radius:10px;padding:1rem 1.25rem;overflow-x:auto;margin:.75rem 0 1rem;font-size:.85rem;line-height:1.6}code{font-family:"Cascadia Code","Fira Code",Consolas,monospace}p code,li code{background:#fffbeb;color:#d97706;padding:.15rem .4rem;border-radius:4px;font-size:.88em}ul,ol{margin:.5rem 0 1rem 1.5rem}li{margin-bottom:.3rem}strong{color:#92400e}.toc{background:#f8f9fc;border:1px solid #e5e7eb;border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:2rem}.toc h2{margin-top:0;border:none;padding-left:0;font-size:1.1rem}.toc ol{margin-bottom:0}.toc a{color:#d97706;text-decoration:none}.toc a:hover{text-decoration:underline}.note{background:#fef3c7;border-left:4px solid #f59e0b;padding:.75rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0;font-size:.9rem}.tree{background:#f8f9fc;border:1px solid #e5e7eb;border-radius:10px;padding:1rem 1.25rem;font-family:monospace;font-size:.85rem;white-space:pre;overflow-x:auto;margin:.75rem 0 1rem;line-height:1.7}@media(max-width:640px){.container{padding:1.5rem}h1{font-size:1.4rem}}
+  </style>
+</head>
+<body>
+<div class="container">
+
+<h1>Base64エンコード/デコード 操作説明書</h1>
+
+<div class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#sec1">アプリの基本操作</a></li>
+    <li><a href="#sec2">テキスト変換</a></li>
+    <li><a href="#sec3">画像変換</a></li>
+    <li><a href="#sec4">ファイル変換</a></li>
+    <li><a href="#sec5">ダークモード</a></li>
+    <li><a href="#sec6">名前のカスタマイズ</a></li>
+    <li><a href="#sec7">顧客への配布・販売方法</a></li>
+    <li><a href="#sec8">アプリの更新方法</a></li>
+  </ol>
+</div>
+
+<h2 id="sec1">1. アプリの基本操作</h2>
+<h3>タブ切替</h3>
+<p>画面上部に3つのタブがあります：</p>
+<table><tr><th>タブ</th><th>機能</th></tr><tr><td>📝 テキスト</td><td>テキスト ⇔ Base64 の相互変換</td></tr><tr><td>🖼️ 画像</td><td>画像ファイル → Base64変換</td></tr><tr><td>📁 ファイル</td><td>任意のファイル → Base64変換</td></tr></table>
+
+<hr>
+
+<h2 id="sec2">2. テキスト変換</h2>
+<h3>エンコード（テキスト → Base64）</h3>
+<ol><li>「エンコード」ボタンを選択（デフォルト）</li><li>テキスト入力欄にテキストを入力</li><li>リアルタイムでBase64文字列が出力される</li><li>出力欄をクリックまたは「コピー」ボタンでコピー</li></ol>
+
+<h3>デコード（Base64 → テキスト）</h3>
+<ol><li>「デコード」ボタンを選択</li><li>Base64文字列を入力</li><li>リアルタイムで元のテキストが出力される</li></ol>
+
+<h3>入れ替え</h3>
+<p>⇅ ボタンで入力と出力を入れ替えられます。</p>
+
+<h3>表示される情報</h3>
+<ul><li>入力/出力の文字数</li><li>入力/出力のバイトサイズ</li><li>サイズ増加率（エンコード時）</li></ul>
+
+<hr>
+
+<h2 id="sec3">3. 画像変換</h2>
+<h3>使い方</h3>
+<ol><li>「画像」タブを選択</li><li>画像をドラッグ＆ドロップ、またはクリックして選択</li><li>プレビューとBase64が表示される</li></ol>
+
+<h3>対応形式</h3>
+<p>PNG, JPG, GIF, SVG, WebP</p>
+
+<h3>コピーオプション</h3>
+<table><tr><th>ボタン</th><th>コピーされる内容</th></tr><tr><td>Base64のみ</td><td>Base64文字列だけ</td></tr><tr><td>Data URL</td><td><code>data:image/png;base64,...</code> 形式</td></tr><tr><td>&lt;img&gt;タグ</td><td><code>&lt;img src="data:..." /&gt;</code></td></tr><tr><td>CSS url()</td><td><code>url(data:image/png;base64,...)</code></td></tr></table>
+
+<h3>表示される情報</h3>
+<ul><li>ファイル名・MIMEタイプ</li><li>元サイズ / Base64サイズ</li><li>画像プレビュー（透過確認対応）</li></ul>
+
+<hr>
+
+<h2 id="sec4">4. ファイル変換</h2>
+<h3>使い方</h3>
+<ol><li>「ファイル」タブを選択</li><li>ファイルをドラッグ＆ドロップ、またはクリックして選択</li><li>Base64が表示される</li></ol>
+<p>すべてのファイル形式に対応しています（PDF, CSV, ZIP等）。</p>
+
+<hr>
+
+<h2 id="sec5">5. ダークモード</h2>
+<p>画面右上のボタンで切り替え。初回はシステム設定に追従。手動切り替えは記憶されます。</p>
+
+<hr>
+
+<h2 id="sec6">6. 名前のカスタマイズ</h2>
+<p>「○○さんのBase64変換」と表示する機能。3つの方法があります。</p>
+<h3>方法A：環境変数で固定する（配布用）★推奨</h3>
+<p>Vercel環境変数 <code>VITE_OWNER_NAME</code> に名前を設定。</p>
+<h3>方法B：URLパラメータ</h3>
+<pre><code>https://あなたのURL.vercel.app/?name=田中太郎</code></pre>
+<h3>方法C：アプリ画面から設定</h3>
+<p>画面最下部の「名前を設定する」リンクから。</p>
+<div class="note">※ 環境変数が設定されていない場合のみ有効</div>
+
+<hr>
+
+<h2 id="sec7">7. 顧客への配布・販売方法</h2>
+<h3>仕組み</h3>
+<div class="tree">GitHubリポジトリ（1つだけ）
+     │
+     ├── Vercelプロジェクト① あなた用
+     │     URL: base64-tool-dev.vercel.app
+     │
+     ├── Vercelプロジェクト② 田中さん用
+     │     VITE_OWNER_NAME = 田中太郎
+     │     URL: base64-tool-tanaka.vercel.app
+     │
+     └── Vercelプロジェクト③ 鈴木さん用
+           VITE_OWNER_NAME = 鈴木花子
+           URL: base64-tool-suzuki.vercel.app</div>
+
+<h3>手順（約3分）</h3>
+<ol><li>https://vercel.com/new → <code>base64-tool</code> を Import</li><li>プロジェクト名を変更</li><li>環境変数 <code>VITE_OWNER_NAME</code> に顧客名を設定</li><li>Deploy → URLを共有</li></ol>
+
+<hr>
+
+<h2 id="sec8">8. アプリの更新方法</h2>
+<div class="tree">① Cursorでコードを修正
+② git add -A && git commit -m "変更内容" && git push
+③ Vercelが自動再デプロイ（1〜2分で完了）</div>
+
+<hr>
+
+<h2>URL一覧（管理用テンプレート）</h2>
+<table><tr><th>顧客名</th><th>プロジェクト名</th><th>URL</th><th>作成日</th></tr><tr><td>（テスト用）</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table>
+
+</div>
+</body>
+</html>
