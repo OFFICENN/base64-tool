@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base64エンコード/デコード 作成手順書</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","BIZ UDPGothic",Meiryo,sans-serif;line-height:1.8;color:#1a1a2e;background:#f8f9fc;padding:2rem 1rem}.container{max-width:860px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.06);padding:3rem}h1{font-size:1.8rem;color:#d97706;border-bottom:3px solid #d97706;padding-bottom:.5rem;margin-bottom:1.5rem}h2{font-size:1.35rem;color:#92400e;margin-top:2.5rem;margin-bottom:.75rem;padding-left:.75rem;border-left:4px solid #f59e0b}h3{font-size:1.1rem;color:#b45309;margin-top:1.5rem;margin-bottom:.5rem}p{margin-bottom:.75rem}hr{border:none;border-top:1px solid #e5e7eb;margin:2rem 0}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem}th,td{border:1px solid #e5e7eb;padding:.6rem .8rem;text-align:left}th{background:#fffbeb;color:#92400e;font-weight:600}tr:nth-child(even) td{background:#fffdf7}pre{background:#1e1e2e;color:#cdd6f4;border-radius:10px;padding:1rem 1.25rem;overflow-x:auto;margin:.75rem 0 1rem;font-size:.85rem;line-height:1.6}code{font-family:"Cascadia Code","Fira Code",Consolas,monospace}p code,li code{background:#fffbeb;color:#d97706;padding:.15rem .4rem;border-radius:4px;font-size:.88em}ul,ol{margin:.5rem 0 1rem 1.5rem}li{margin-bottom:.3rem}strong{color:#92400e}.tree{background:#f8f9fc;border:1px solid #e5e7eb;border-radius:10px;padding:1rem 1.25rem;font-family:monospace;font-size:.85rem;white-space:pre;overflow-x:auto;margin:.75rem 0 1rem;line-height:1.7}@media(max-width:640px){.container{padding:1.5rem}h1{font-size:1.4rem}}
+  </style>
+</head>
+<body>
+<div class="container">
+
+<h1>Base64エンコード/デコード 作成手順書</h1>
+
+<h2>概要</h2>
+<p>Cursor + Vite + React + TailwindCSS でBase64エンコード/デコードWebアプリを作成し、GitHub + Vercel で公開するまでの手順をまとめたものです。</p>
+
+<hr>
+
+<h2>使用ツール</h2>
+<table><tr><th>ツール</th><th>用途</th></tr><tr><td>Cursor</td><td>コード作成・編集（AI搭載IDE）</td></tr><tr><td>Vite</td><td>開発サーバー・ビルドツール</td></tr><tr><td>React + TypeScript</td><td>UIフレームワーク</td></tr><tr><td>TailwindCSS v4</td><td>スタイリング</td></tr><tr><td>GitHub</td><td>ソースコード管理</td></tr><tr><td>Vercel</td><td>ホスティング・自動デプロイ</td></tr></table>
+
+<hr>
+
+<h2>STEP 1：プロジェクト作成</h2>
+<pre><code>npm create vite@latest base64-tool -- --template react-ts
+cd base64-tool
+npm install</code></pre>
+
+<h2>STEP 2：TailwindCSS インストール</h2>
+<pre><code>npm install -D tailwindcss @tailwindcss/vite</code></pre>
+
+<h3>vite.config.ts に追加</h3>
+<pre><code>import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+});</code></pre>
+
+<h2>STEP 3：ファイル構成</h2>
+<div class="tree">base64-tool/
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── vercel.json               ← Vercelビルド設定
+└── src/
+    ├── main.tsx              ← エントリーポイント
+    ├── App.tsx               ← メインコンポーネント（タブ管理）
+    ├── index.css             ← TailwindCSS + カスタムスタイル
+    ├── components/
+    │   ├── Header.tsx              ← ヘッダー
+    │   ├── DarkModeToggle.tsx      ← ダークモード切替
+    │   ├── TextEncoder.tsx         ← テキスト変換タブ
+    │   ├── ImageEncoder.tsx        ← 画像変換タブ
+    │   ├── FileEncoder.tsx         ← ファイル変換タブ
+    │   ├── Toast.tsx               ← 通知トースト
+    │   └── NameSettingModal.tsx    ← 名前設定モーダル
+    ├── hooks/
+    │   ├── useUserName.ts          ← ユーザー名管理
+    │   └── useDarkMode.ts          ← ダークモード管理
+    └── utils/
+        └── base64Utils.ts          ← Base64変換ユーティリティ</div>
+
+<h2>STEP 4：動作確認</h2>
+<pre><code>npm run dev
+# → http://localhost:5173/ で確認</code></pre>
+
+<h2>STEP 5：GitHubにリポジトリ作成 &amp; Push</h2>
+<pre><code>git init
+git add -A
+git commit -m "feat: Base64エンコード/デコードWebアプリ初期実装"
+git remote add origin https://github.com/あなたのユーザー名/base64-tool.git
+git branch -M main
+git push -u origin main</code></pre>
+
+<h2>STEP 6：Vercelでデプロイ</h2>
+<ol><li>https://vercel.com/ にログイン</li><li>「Add New Project」→ <code>base64-tool</code> を選択</li><li>「Deploy」→ 1〜2分で公開完了</li></ol>
+
+<h2>STEP 7：以降の更新方法</h2>
+<pre><code>git add -A && git commit -m "変更内容の説明" && git push</code></pre>
+
+<hr>
+
+<h2>実装済み機能一覧</h2>
+<ul>
+  <li><strong>テキスト変換</strong>: テキスト ⇔ Base64 の相互変換（リアルタイム）</li>
+  <li><strong>画像変換</strong>: 画像ファイル → Base64（Data URL / imgタグ / CSS url()コピー対応）</li>
+  <li><strong>ファイル変換</strong>: 任意のファイル → Base64</li>
+  <li><strong>ドラッグ＆ドロップ</strong>: 画像・ファイルをドロップで読み込み</li>
+  <li><strong>入れ替え機能</strong>: エンコード/デコードを入力・出力ごと入れ替え</li>
+  <li><strong>サイズ表示</strong>: 入力/出力のバイトサイズ・増加率を表示</li>
+  <li><strong>ワンクリックコピー</strong>: 各種形式でコピー</li>
+  <li><strong>ダークモード</strong>: システム設定追従 + 手動トグル</li>
+  <li><strong>ユーザー名カスタマイズ</strong>: 環境変数 / URL / モーダル</li>
+  <li><strong>レスポンシブ対応</strong>: PC・スマホ</li>
+</ul>
+
+<hr>
+
+<h2>補足：主要な技術ポイント</h2>
+<ul>
+  <li>Base64変換はブラウザ標準API（<code>btoa</code>/<code>atob</code>/<code>FileReader</code>）で実装</li>
+  <li>UTF-8テキストは <code>TextEncoder</code>/<code>TextDecoder</code> で正しくバイト変換</li>
+  <li>画像プレビューは <code>FileReader.readAsDataURL</code> で生成</li>
+  <li>TailwindCSS v4 は <code>@tailwindcss/vite</code> プラグインで統合</li>
+</ul>
+
+</div>
+</body>
+</html>

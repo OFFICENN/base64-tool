@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base64エンコード/デコード 操作説明書</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', sans-serif; line-height: 1.8; color: #1a1a2e; background: #f8f9fa; padding: 0; }
+  .header { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); color: #fff; padding: 48px 24px; text-align: center; }
+  .header h1 { font-size: 28px; margin-bottom: 8px; text-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+  .header p { font-size: 15px; opacity: 0.9; }
+  .container { max-width: 800px; margin: 0 auto; padding: 32px 24px 64px; }
+  h2 { font-size: 22px; color: #e67e22; border-left: 4px solid #e67e22; padding-left: 12px; margin: 40px 0 16px; }
+  h3 { font-size: 17px; color: #333; margin: 24px 0 8px; }
+  p, li { font-size: 15px; margin-bottom: 8px; }
+  ul, ol { padding-left: 24px; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 14px; }
+  th, td { border: 1px solid #dee2e6; padding: 10px 14px; text-align: left; }
+  th { background: #fef5e7; color: #444; font-weight: 600; }
+  tr:nth-child(even) td { background: #fffcf5; }
+  .url-box { background: #fef5e7; border: 2px solid #e67e22; border-radius: 10px; padding: 20px; margin: 16px 0; text-align: center; }
+  .url-box a { color: #e67e22; font-size: 18px; font-weight: 700; word-break: break-all; }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 16px 0; }
+  .feature-card { background: #fff; border: 1px solid #e8eaed; border-radius: 10px; padding: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .feature-card .icon { font-size: 32px; margin-bottom: 8px; }
+  .feature-card .title { font-weight: 700; font-size: 15px; color: #333; }
+  .feature-card .desc { font-size: 13px; color: #666; margin-top: 4px; }
+  .disclaimer { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 10px; padding: 24px; margin: 24px 0; }
+  .disclaimer h3 { margin-top: 0; }
+  .disclaimer li { font-size: 14px; color: #555; }
+  .footer { text-align: center; padding: 32px; color: #999; font-size: 13px; border-top: 1px solid #eee; margin-top: 40px; }
+  @media (max-width: 600px) { .header h1 { font-size: 22px; } .container { padding: 20px 16px 48px; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Base64 エンコード/デコード</h1>
+  <p>操作説明書</p>
+</div>
+
+<div class="container">
+
+  <h2>商品の特徴</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="icon">📝</div>
+      <div class="title">テキスト変換</div>
+      <div class="desc">テキストとBase64をリアルタイムで相互変換</div>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🖼️</div>
+      <div class="title">画像変換</div>
+      <div class="desc">PNG/JPG/GIF/SVG/WebPをBase64に変換</div>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📁</div>
+      <div class="title">ファイル変換</div>
+      <div class="desc">PDF/CSV/ZIPなど全ファイル形式に対応</div>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📋</div>
+      <div class="title">多彩なコピー形式</div>
+      <div class="desc">Data URL・imgタグ・CSS url() などに対応</div>
+    </div>
+  </div>
+
+  <h2>アプリを開く</h2>
+  <div class="url-box">
+    <p style="margin-bottom: 8px; font-size: 14px; color: #555;">以下のURLをクリックしてアプリを開きます</p>
+    <a href="https://base64-tool-eight.vercel.app" target="_blank">https://base64-tool-eight.vercel.app</a>
+  </div>
+  <p>PC・スマートフォン・タブレットのブラウザからアクセスできます。インストール不要です。</p>
+
+  <h2>操作説明</h2>
+
+  <h3>タブ切替</h3>
+  <p>画面上部に3つのタブがあります。</p>
+  <table>
+    <tr><th>タブ</th><th>機能</th></tr>
+    <tr><td>📝 テキスト</td><td>テキスト ⇔ Base64 の相互変換</td></tr>
+    <tr><td>🖼️ 画像</td><td>画像ファイル → Base64変換</td></tr>
+    <tr><td>📁 ファイル</td><td>任意のファイル → Base64変換</td></tr>
+  </table>
+
+  <h3>テキスト変換</h3>
+  <p><strong>エンコード（テキスト → Base64）</strong></p>
+  <ol>
+    <li>「エンコード」ボタンを選択します（デフォルト）。</li>
+    <li>テキスト入力欄にテキストを入力します。</li>
+    <li>リアルタイムでBase64文字列が出力されます。</li>
+    <li>出力欄をクリックまたは「コピー」ボタンでコピーできます。</li>
+  </ol>
+  <p><strong>デコード（Base64 → テキスト）</strong></p>
+  <ol>
+    <li>「デコード」ボタンを選択します。</li>
+    <li>Base64文字列を入力します。</li>
+    <li>リアルタイムで元のテキストが出力されます。</li>
+  </ol>
+  <p>⇅ ボタンで入力と出力を入れ替えることもできます。入力/出力の文字数・バイトサイズ・サイズ増加率も表示されます。</p>
+
+  <h3>画像変換</h3>
+  <ol>
+    <li>「画像」タブを選択します。</li>
+    <li>画像をドラッグ＆ドロップ、またはクリックして選択します。</li>
+    <li>プレビューとBase64が表示されます。</li>
+  </ol>
+  <p>対応形式：PNG, JPG, GIF, SVG, WebP</p>
+  <table>
+    <tr><th>コピー形式</th><th>コピーされる内容</th></tr>
+    <tr><td>Base64のみ</td><td>Base64文字列だけ</td></tr>
+    <tr><td>Data URL</td><td>data:image/png;base64,... 形式</td></tr>
+    <tr><td>&lt;img&gt;タグ</td><td>&lt;img src="data:..." /&gt; 形式</td></tr>
+    <tr><td>CSS url()</td><td>url(data:image/png;base64,...) 形式</td></tr>
+  </table>
+
+  <h3>ファイル変換</h3>
+  <ol>
+    <li>「ファイル」タブを選択します。</li>
+    <li>ファイルをドラッグ＆ドロップ、またはクリックして選択します。</li>
+    <li>Base64が表示されます。</li>
+  </ol>
+  <p>PDF, CSV, ZIPなど、すべてのファイル形式に対応しています。</p>
+
+  <h3>ダークモード</h3>
+  <p>画面右上の丸いボタンで切り替えできます。初回アクセス時はお使いの端末のシステム設定に自動追従します。手動で切り替えた場合、次回以降もその設定が記憶されます。</p>
+
+  <div class="disclaimer">
+    <h3>免責事項</h3>
+    <ul>
+      <li>本アプリは無保証で提供されます。利用によって生じた損害について、開発者は一切の責任を負いません。</li>
+      <li>入力されたデータ・ファイルはお使いのブラウザ内でのみ処理され、外部サーバーには送信されません。</li>
+      <li>大きなファイルを処理する場合、ブラウザの性能により動作が遅くなる場合があります。</li>
+      <li>機密情報を含むファイルの取り扱いには十分ご注意ください。</li>
+      <li>推奨ブラウザ：Google Chrome / Microsoft Edge / Safari / Firefox の最新版</li>
+      <li>アプリの仕様は予告なく変更される場合があります。</li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="footer">
+  &copy; OFFICENN
+</div>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【Web担当者必携】Base64変換ツール｜テキスト・画像・ファイルをブラウザだけでエンコード</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', sans-serif; line-height: 2; color: #222; background: #fff; padding: 0; }
+  .container { max-width: 720px; margin: 0 auto; padding: 40px 24px 60px; }
+  h1 { font-size: 22px; font-weight: 800; line-height: 1.6; margin-bottom: 32px; color: #1a1a2e; }
+  .section-title { font-size: 17px; font-weight: 700; color: #333; margin: 36px 0 12px; letter-spacing: 0.5px; }
+  p { font-size: 15px; margin-bottom: 12px; }
+  ul { list-style: none; padding-left: 0; margin-bottom: 16px; }
+  ul li { font-size: 15px; padding: 4px 0; padding-left: 20px; position: relative; }
+  ul li::before { content: "・"; position: absolute; left: 0; }
+  .feature-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  .feature-table th, .feature-table td { border: 1px solid #e0e0e0; padding: 10px 14px; text-align: left; }
+  .feature-table th { background: #fef5e7; font-weight: 600; white-space: nowrap; }
+  .check-list { margin: 12px 0 16px; padding-left: 4px; }
+  .check-list li { padding-left: 24px; }
+  .check-list li::before { content: "✔"; position: absolute; left: 0; color: #e67e22; }
+  .deliver-box { background: #fffcf5; border: 1px solid #f0dfc0; border-radius: 8px; padding: 20px 24px; margin: 16px 0; }
+  .deliver-box li::before { content: "📦"; position: absolute; left: -2px; }
+  .note-box { background: #fffbf0; border-left: 4px solid #f0c040; padding: 16px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
+  .note-box li::before { content: "⚠"; position: absolute; left: -2px; }
+  .developer-box { margin: 24px 0; }
+  .developer-box a { color: #e67e22; text-decoration: none; font-weight: 600; }
+  .developer-box a:hover { text-decoration: underline; }
+  .hashtags { margin-top: 40px; font-size: 15px; color: #e67e22; font-weight: 600; }
+  .divider { border: none; border-top: 1px solid #eee; margin: 32px 0; }
+  @media (max-width: 600px) { .container { padding: 24px 16px 40px; } h1 { font-size: 19px; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>【Web担当者必携】Base64変換ツール｜テキスト・画像・ファイルをブラウザだけでエンコード</h1>
+
+<div class="section-title">✦ こんなお悩み、ありませんか？</div>
+<ul>
+  <li>メールのHTML署名に画像を埋め込みたいけど、Base64変換のやり方がわからない</li>
+  <li>外部画像を使わずにCSSに直接画像を埋め込みたい場面がある</li>
+  <li>Base64の文字列を受け取ったけど、元の内容が何なのか確認（デコード）したい</li>
+  <li>開発者に「Base64にして送って」と言われて、何をどうすればいいか困った経験がある</li>
+</ul>
+
+<p>👆 1つでも当てはまるなら、このツールが<strong>「Base64って何？」の壁を一瞬で超えさせます。</strong></p>
+
+<hr class="divider">
+
+<div class="section-title">✦ このツールでできること</div>
+<p>ブラウザを開くだけ。<strong>インストール不要。登録不要。</strong><br>
+テキスト・画像・ファイルをドラッグ＆ドロップするだけで、Base64に変換できます。</p>
+
+<table class="feature-table">
+  <tr><th>タブ</th><th>内容</th></tr>
+  <tr><td>📝 テキスト</td><td>テキスト ⇔ Base64 のリアルタイム相互変換</td></tr>
+  <tr><td>🖼️ 画像</td><td>PNG / JPG / GIF / SVG / WebP → Base64に変換</td></tr>
+  <tr><td>📁 ファイル</td><td>PDF / CSV / ZIP など全形式 → Base64に変換</td></tr>
+</table>
+
+<p>📌 コピー形式も豊富。用途に合わせて選べます。</p>
+<ul class="check-list">
+  <li>Base64のみコピー</li>
+  <li>Data URL形式（data:image/png;base64,...）</li>
+  <li>&lt;img&gt;タグ形式（HTMLに貼り付けてすぐ使える）</li>
+  <li>CSS url() 形式（スタイルシートに直接貼り付け）</li>
+</ul>
+
+<p>⇅ ボタンで入力と出力を入れ替え。文字数・バイトサイズ・増加率も自動表示。<br>
+🌙 ダークモード対応。スマホ・PCどちらでも使えます。</p>
+
+<hr class="divider">
+
+<div class="section-title">✦ 使う前 → 使った後</div>
+<p>😩 <strong>Before：</strong>「Base64にして」と言われるたびに、やり方を検索 → コマンドラインの解説記事 → 難しくて断念 → 結局エンジニアにお願い…</p>
+<p>😊 <strong>After：</strong>ファイルをドラッグ＆ドロップするだけ。変換結果をワンクリックコピーしてHTMLやCSSに貼り付け。<br>
+<strong>→ エンジニアに頼まなくても自分で対応できる。「自分でやれる」が増え、Web担当としての自信がつく。</strong></p>
+
+<hr class="divider">
+
+<div class="section-title">✦ 購入後にお届けするもの</div>
+<div class="deliver-box">
+  <ul>
+    <li>アプリURL（ブックマーク推奨）</li>
+    <li>操作説明書PDF</li>
+  </ul>
+</div>
+
+<hr class="divider">
+
+<div class="section-title">✦ 開発者について</div>
+<div class="developer-box">
+  <p>「現場で本当に使えるか」を最優先に設計しています。<br>
+  IT活用・業務効率化のご相談はこちらから承ります。</p>
+  <p>→ <a href="https://office-nanairo.net/otoiawase/" target="_blank">オフィスなないろ　相談フォーム</a></p>
+</div>
+
+<hr class="divider">
+
+<div class="section-title">✦ ご注意</div>
+<div class="note-box">
+  <ul>
+    <li>デジタルコンテンツのため、購入後の返金はお受けできません</li>
+    <li>URLは個人利用に限ります</li>
+  </ul>
+</div>
+
+<div class="hashtags">
+#Base64変換 #Web担当者向け #ノーコードDX
+</div>
+
+</div>
+</body>
+</html>
